@@ -1,7 +1,9 @@
 package animals.petstore.pet;
 
+import animals.AnimalType;
 import animals.petstore.pet.attributes.Gender;
 import animals.petstore.pet.attributes.PetType;
+import animals.petstore.pet.attributes.Skin;
 
 import java.math.BigDecimal;
 
@@ -12,32 +14,32 @@ public class Pet extends AbstractPet
 {
     private BigDecimal cost;
 
-    protected int petStoreId; //id will be populated if animal type is PET
+    protected int petStoreId; // id will be populated if animal type is PET
+
     /**
      * Constructor
      * @param petType The {@link PetType}
      * @param cost The cost of the pet
-     * @param gender The {@link Gender} of the cat
+     * @param gender The {@link Gender} of the pet
      */
     public Pet(PetType petType, BigDecimal cost, Gender gender)
     {
         this(petType, cost, gender, 0);
-     }
+    }
 
     /**
      * Constructor
      * @param petType The {@link PetType}
      * @param cost The cost of the pet
-     * @param gender The {@link Gender} of the cat
+     * @param gender The {@link Gender} of the pet
      * @param petStoreId The pet store id
      */
     public Pet(PetType petType, BigDecimal cost, Gender gender, int petStoreId)
     {
-
         this.gender = gender;
         this.petType = petType;
         this.cost = cost;
-        this.petStoreId=petStoreId;
+        this.petStoreId = petStoreId;
     }
 
     /**
@@ -48,8 +50,7 @@ public class Pet extends AbstractPet
         return this.gender;
     }
 
-    public BigDecimal getCost()
-    {
+    public BigDecimal getCost() {
         return this.cost;
     }
 
@@ -57,32 +58,48 @@ public class Pet extends AbstractPet
         return this.petType;
     }
 
-    public void setPetStoreId(int storeId)
-    {
-       this.petStoreId = storeId;
+    public void setPetStoreId(int storeId) {
+        this.petStoreId = storeId;
     }
 
-    public int getPetStoreId()
-    {
+    public int getPetStoreId() {
         return this.petStoreId;
     }
+
+    // ------------------------------------------------------------
+    // NEW GETTERS ADDED SO SnakeTests AND OTHER PET TESTS COMPILE
+    // ------------------------------------------------------------
+
+    /**
+     * Get the AnimalType of the pet (inherited from AbstractPet)
+     */
+    public AnimalType getAnimalType() {
+        return this.animalType;
+    }
+
+    /**
+     * Get the Skin type of the pet (inherited from AbstractPet)
+     */
+    public Skin getSkinType() {
+        return this.skinType;
+    }
+
+    // ------------------------------------------------------------
 
     @Override
     public String toString()
     {
-        if(this.getPetStoreId() == 0)
+        if (this.getPetStoreId() == 0)
         {
             return "The type of pet is " + this.petType + "!\n" +
-                    "The "+ this.petType + " gender is " + this.gender + "!\n" +
-                    "The "+ this.petType + " cost is $" + this.cost + "!\n";
+                    "The " + this.petType + " gender is " + this.gender + "!\n" +
+                    "The " + this.petType + " cost is $" + this.cost + "!\n";
         }
         else {
             return "The type of pet is " + this.petType + "!\n" +
-                    "The "+ this.petType + " pet store id is " + this.petStoreId + "!\n" +
-                    "The "+ this.petType + " gender is " + this.gender + "!\n" +
-                    "The "+ this.petType + " cost is $" + this.cost + "!\n";
+                    "The " + this.petType + " pet store id is " + this.petStoreId + "!\n" +
+                    "The " + this.petType + " gender is " + this.gender + "!\n" +
+                    "The " + this.petType + " cost is $" + this.cost + "!\n";
         }
-
     }
-
 }
